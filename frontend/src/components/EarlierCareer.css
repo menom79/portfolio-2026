@@ -1,0 +1,188 @@
+.ec-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-mid);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.75rem 1.3rem;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.ec-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent2);
+  background: var(--surface2);
+}
+
+.ec-chevron {
+  transition: transform 0.25s;
+  font-size: 0.7rem;
+}
+
+.ec-chevron.open {
+  transform: rotate(180deg);
+}
+
+.ec-content {
+  margin-top: 1.8rem;
+  animation: fadeUp 0.4s ease;
+}
+
+.ec-timeline {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--border);
+}
+
+.ec-item {
+  position: relative;
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.ec-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.ec-dot {
+  position: absolute;
+  left: -1.74rem;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  border: 2px solid var(--bg);
+}
+
+.ec-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.ec-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.ec-period {
+  font-size: 0.65rem;
+  color: var(--accent2);
+  background: var(--accent-glow);
+  padding: 0.2rem 0.7rem;
+  border-radius: 100px;
+  border: 1px solid rgba(59,130,246,0.2);
+  white-space: nowrap;
+}
+
+.ec-company {
+  font-size: 0.7rem;
+  color: var(--text-mid);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.ec-bullet {
+  font-size: 0.75rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.ec-edu-card {
+  margin-top: 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ec-edu-label {
+  font-size: 0.62rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.ec-edu-degree {
+  font-size: 0.82rem;
+  color: var(--white);
+}
+
+.ec-edu-school {
+  font-size: 0.68rem;
+  color: var(--text-mid);
+  margin-top: 0.15rem;
+}
+
+.ec-edu-icon {
+  font-size: 1.2rem;
+}
+
+.ec-edu-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.ec-cert-link {
+  font-size: 0.65rem;
+  color: var(--accent2);
+  background: var(--accent-glow);
+  border: 1px solid rgba(59,130,246,0.25);
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.ec-cert-link:hover {
+  background: rgba(59,130,246,0.2);
+  border-color: rgba(59,130,246,0.5);
+}
+
+.ec-cert-hover-wrap {
+  position: relative;
+}
+
+.ec-cert-preview {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 220px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  opacity: 0;
+  transform: scale(0.9) translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 50;
+  background: var(--surface);
+}
+
+.ec-cert-hover-wrap:hover .ec-cert-preview {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+@media (max-width: 560px) {
+  .ec-cert-preview { display: none; }
+}

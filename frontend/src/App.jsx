@@ -5,6 +5,7 @@ import Hero from './components/Hero'
 import Experience from './components/Experience'
 import Skills from './components/Skills'
 import Education from './components/Education'
+import EarlierCareer from './components/EarlierCareer'
 import Contact from './components/Contact'
 import './components/Section.css'
 import CVButton from './components/CVButton'
@@ -67,6 +68,8 @@ export default function App() {
       <Skills data={data.skill_groups} />
       <Divider />
       <Education data={data.education} />
+      <Divider />
+      <EarlierCareer />
       <Divider />
       <Contact data={data.contact} />
       <ContactForm />
